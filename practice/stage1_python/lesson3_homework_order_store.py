@@ -1,6 +1,6 @@
 # ============================================================
 # 阶段 1 第 3 课作业：订单仓库 OrderStore（把数据和操作装进一个类）
-# 运行方式：uv run practice/order_store.py
+# 运行方式：uv run practice/stage1_python/lesson3_homework_order_store.py
 # ============================================================
 #
 # 【场景】
