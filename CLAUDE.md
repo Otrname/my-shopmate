@@ -24,6 +24,7 @@
 8. **出题只能用讲过的知识点**：作业（包括加分项、提示）里用到的每个函数和语法，必须在讲解或跟练里出现过；要用新东西就先补讲。题目写进作业文件开头，同时在聊天里完整显示一遍。
 9. **例题要和作业同结构**：跟练里至少有一个和作业几乎一样的例题（换个业务对象，同样的步骤和写法），作业难度不能超出例题。孪生例题按"题目（格式同作业）→ 代码 → 逐段讲'为什么这样做' → 走一遍具体调用的执行流程"的顺序给。
 10. **例题代码里直接写 `#` 中文注释**：关键行都标注在干什么，我边敲边能看懂。
+11. **分步教学，不要一次全发**：每次只发一小步，按「讲清知识点、确认全懂 → 发小跟练例子（一次一个）→ 孪生例题跑通搞懂 → 最后再布置作业」的节奏推进，不要把整节课的内容堆在一条回复里。
 
 ## 课程表
 0 环境与工具 → 1 Python 补课 → 2 第一次调用大模型 → 3 工具调用与 Agent 循环 → 4 RAG → 5 MCP → 6 LangGraph 与人工确认 → 7 安全、评测、追踪 → 8 FastAPI、测试、CI、Docker → 9 简历与模拟面试
@@ -44,8 +45,12 @@
 - 阶段 2 第 1 课：已完成（API、API Key、中转站 base_url、`.env` + `load_dotenv(override=True)`、`os.getenv`、`client.messages.create`、遍历 `response.content` 取 text、`except ... as e`）。
   作业 `practice/stage2_llm/lesson1_homework_first_call.py` 已通过，思考题答对，3 个"我的理解"已写。跟练用 Jupyter：`lesson1_follow.ipynb`。
   踩坑：中转站地址要带 `/anthropic`（`https://api.openai-proxy.org/anthropic`）；`AnthropicError` 会接住所有错误；缩进错导致主程序不执行。
-- **下一课**：阶段 2 第 2 课，系统提示词 + 多轮对话（让 ShopMate 知道自己是跨境电商客服、记住上下文）。
-  注意：Claude Code 打开的终端会预设 `ANTHROPIC_BASE_URL`，所以必须 `load_dotenv(override=True)`。暂不讲：流式、多轮、系统提示词、fallbacks（中转站可能不支持）。
+- 阶段 2 第 2 课：已完成（`system` 系统提示词、三引号多行字符串、多轮对话 `messages` 交替格式、无状态与 `input_tokens` 增长、`ShopMateChat` 类、`+` 临时列表防污染、函数多 `return` 执行机制）。
+  跟练 `lesson2_follow.ipynb` 3 个例子全通过；作业 `practice/stage2_llm/lesson2_homework_chat.py` 已通过（含加分项 1 `reset()` 和加分项 2 `while True` 终端实时对话），2 道思考题答对。
+  踩坑：`"cntent"` 拼写错导致 `400 messages.1.content: Field required`；`extract_text` 的兜底 `return` 缩进进 `for` 里；`>>>` 交互模式里敲 `uv run`；`for block in response.content == "text":` 报 `TypeError: 'bool' object is not iterable`。
+  笔记前五栏已整理进 `notes/02-第一次调用大模型.md`（2 个"我的理解"待写）。顺便帮配置了 Antigravity IDE 插件（Ruff、Error Lens 等）、`.vscode/settings.json` / `launch.json` 和 `notes/IDE快捷键速查.md`。
+- **下一课**：阶段 2 第 3 课，流式输出（Streaming）或阶段 2 小结（按课程节奏继续）。
+  注意：Claude Code 打开的终端会预设 `ANTHROPIC_BASE_URL`，所以必须 `load_dotenv(override=True)`。暂不讲：fallbacks（中转站可能不支持）。
   模型：我要求用便宜的，学习阶段统一用 `claude-haiku-5-5`（官方价 $0.10/$0.50 每百万 token，中转站价格以它为准）。
   以后可选：我有一台服务器（Ubuntu 24.04，Intel Arc Pro B70 32GB 显卡，62GB 内存，装了 1Panel），有空时装 Ollama + Qwen3.6-35B-A3B 或 GLM-4.7-Flash，
   Ollama 兼容 Anthropic 接口，改 `.env` 的地址和模型名就能切换。阶段 7 评测时可拿来和 Haiku 对比。注意 Ollama 不校验 Key，只在内网用。
