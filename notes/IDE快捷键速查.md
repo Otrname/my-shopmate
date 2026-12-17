@@ -1,4 +1,4 @@
-# Antigravity IDE 常用快捷键速查（macOS）
+# VS Code 常用快捷键速查（macOS，Antigravity 通用）
 
 > 平时不用死背，每节课挑 2–3 个刻意用几次，很快就会变成肌肉记忆。
 
