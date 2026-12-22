@@ -5,9 +5,15 @@
   "editor.tabSize": 4,
   "editor.insertSpaces": true,
   "files.encoding": "utf8",
-  "files.autoSave": "off",
+  "files.autoSave": "afterDelay",
   "files.autoSaveDelay": 1000,
+  "debug.saveBeforeStart": "allEditorsInActiveGroup",
+  "notebook.formatOnCellExecution": true,
+  "notebook.formatOnSave.enabled": true,
+  "notebook.defaultFormatter": "charliermarsh.ruff",
+  "notebook.output.wordWrap": true,
   "[python]": {
-    "editor.defaultFormatter": "charliermarsh.ruff"
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true
   }
 }
